@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>for keyzia monica</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Georgia',serif}
+body{
+  background:#000;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* animated gradient background */
+.bg{
+  position:fixed; inset:0;
+  background:linear-gradient(120deg,#ff6a88,#7f7fd5,#43cea2,#f9d423);
+  background-size:600% 600%;
+  animation:bg 20s ease infinite;
+  z-index:-5;
+}
+@keyframes bg{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* floating icons */
+.icon{
+  position:absolute;
+  font-size:18px;
+  animation:float 16s linear infinite;
+  opacity:.8;
+}
+@keyframes float{
+  from{transform:translateY(110vh) scale(.5)}
+  to{transform:translateY(-10vh) scale(1.4)}
+}
+
+/* vignette */
+.vignette{
+  position:fixed; inset:0;
+  box-shadow:inset 0 0 220px rgba(0,0,0,.85);
+  pointer-events:none;
+  z-index:5;
+}
+
+/* scenes */
+.scene{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:40px 26px;
+  text-align:center;
+  opacity:0;
+  transform:scale(1.12);
+  transition:1.6s cubic-bezier(.4,0,.2,1);
+}
+.scene.active{
+  opacity:1;
+  transform:scale(1);
+  z-index:3;
+}
+
+/* envelope */
+.envelope{
+  width:300px;height:190px;
+  background:#fff;
+  border-radius:14px;
+  position:relative;
+  box-shadow:0 40px 120px rgba(0,0,0,.7);
+}
+.envelope::before{
+  content:'';
+  position:absolute; inset:0;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  clip-path:polygon(0 0,100% 0,50% 55%);
+}
+.letter{
+  position:absolute;
+  bottom:0; left:14px; right:14px;
+  height:160px;
+  background:#fff;
+  color:#000;
+  padding:22px;
+  transform:translateY(150px);
+  transition:1.4s ease;
+}
+.envelope.open .letter{transform:translateY(-10px)}
+
+/* text */
+p{
+  max-width:780px;
+  line-height:1.9;
+  font-size:1.08em;
+}
+
+/* photo */
+.photo{
+  width:84%;
+  max-width:380px;
+  border-radius:24px;
+  box-shadow:0 35px 100px rgba(0,0,0,.6);
+  animation:photo 2s ease;
+}
+@keyframes photo{
+  from{opacity:0;transform:scale(.75)}
+  to{opacity:1;transform:scale(1)}
+}
+
+/* candle */
+.candle{
+  width:60px;height:160px;
+  background:#fff;
+  border-radius:14px;
+  position:relative;
+  margin-top:22px;
+}
+.flame{
+  width:30px;height:30px;
+  background:radial-gradient(circle,#fff3a0,#ff9f1c);
+  border-radius:50%;
+  position:absolute;
+  top:-24px; left:15px;
+  animation:flicker .14s infinite;
+}
+@keyframes flicker{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+  100%{transform:scale(1)}
+}
+.smoke{
+  position:absolute;
+  top:-30px; left:20px;
+  width:20px;height:20px;
+  background:rgba(255,255,255,.7);
+  border-radius:50%;
+  animation:smoke 3s ease forwards;
+}
+@keyframes smoke{
+  to{opacity:0;transform:translateY(-100px) scale(2.2)}
+}
+
+/* hint */
+.hint{
+  position:fixed;
+  bottom:34px;
+  width:100%;
+  text-align:center;
+  font-size:.9em;
+  opacity:.55;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="vignette"></div>
+
+<!-- floating icons -->
+<script>
+const icons=["💖","✨","🌸","⭐","💫","🦋","🌙"];
+for(let i=0;i<50;i++){
+  const ic=document.createElement('div');
+  ic.className='icon';
+  ic.innerText=icons[Math.floor(Math.random()*icons.length)];
+  ic.style.left=Math.random()*100+'vw';
+  ic.style.animationDelay=Math.random()*12+'s';
+  document.body.appendChild(ic);
+}
+</script>
+
+<audio id="music" loop>
+  <source src="music.mp3">
+</audio>
+
+<!-- SCENES -->
+<div class="scene active">
+  <div class="envelope" id="env">
+    <div class="letter">
+      <p>for keyzia monica</p>
+    </div>
+  </div>
+  <p style="margin-top:22px;opacity:.7">tap suratnya</p>
+</div>
+
+<div class="scene">
+  <p>
+    aku bikin ini pelan-pelan.  
+    sambil mikir, semoga kamu ngerasain niatnya.
+  </p>
+</div>
+
+<div class="scene">
+  <p>
+    kemarin kita sempat berantakan.  
+    ada kata dan sikap aku yang mungkin bikin kamu lelah.  
+    itu ga aku sangkal.
+  </p>
+</div>
+
+<div class="scene">
+  <img src="photo1.jpg" class="photo">
+  <p style="margin-top:16px">
+    tapi perasaan aku ke kamu ga ikut berantakan.
+  </p>
+</div>
+
+<div class="scene">
+  <img src="photo2.jpg" class="photo">
+  <p style="margin-top:16px">
+    aku masih milih kamu,  
+    bahkan saat semuanya ga mudah.
+  </p>
+</div>
+
+<div class="scene">
+  <img src="photo3.jpg" class="photo">
+  <p style="margin-top:16px">
+    mungkin aku belum sempurna,  
+    tapi niat aku ke kamu nyata.
+  </p>
+</div>
+
+<div class="scene">
+  <p>
+    sekarang tutup mata sebentar.  
+    bikin satu harapan,  
+    biar semesta denger juga.
+  </p>
+  <div class="candle" id="candle">
+    <div class="flame" id="flame"></div>
+  </div>
+  <p style="margin-top:14px;opacity:.6">tap lilinnya</p>
+</div>
+
+<div class="scene">
+  <img src="photo4.jpg" class="photo">
+  <p style="margin-top:16px">
+    selamat ulang tahun, keyzia.  
+    semoga kamu selalu ngerasa cukup,  
+    dan dicintai dengan cara yang tenang.
+  </p>
+  <p style="margin-top:18px;opacity:.6">
+    — dari aku, yang lagi belajar jadi lebih baik buat kamu.
+  </p>
+</div>
+
+<div class="scene">
+  <img src="photo5.jpg" class="photo">
+  <p style="margin-top:18px">
+    terima kasih masih di sini.  
+    aku harap kita bisa lebih kuat dari kemarin.
+  </p>
+</div>
+
+<div class="hint">tap pelan untuk lanjut</div>
+
+<script>
+const scenes=document.querySelectorAll('.scene');
+let idx=0;
+const music=document.getElementById('music');
+music.volume=.55;
+
+function show(n){
+  scenes.forEach(s=>s.classList.remove('active'));
+  scenes[n].classList.add('active');
+}
+
+document.getElementById('env').onclick=e=>{
+  e.stopPropagation();
+  e.currentTarget.classList.add('open');
+  music.play();
+  setTimeout(()=>{idx=1;show(idx)},1400);
+};
+
+document.body.onclick=()=>{
+  if(idx===0) return;
+  idx++;
+  if(idx>=scenes.length) idx=scenes.length-1;
+  show(idx);
+};
+
+document.getElementById('candle').onclick=e=>{
+  e.stopPropagation();
+  document.getElementById('flame').style.display='none';
+  const s=document.createElement('div');
+  s.className='smoke';
+  e.currentTarget.appendChild(s);
+  setTimeout(()=>{idx++;show(idx)},1800);
+};
+</script>
+
+</body>
+</html>
